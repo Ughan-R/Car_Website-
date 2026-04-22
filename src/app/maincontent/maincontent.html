@@ -1,0 +1,171 @@
+<div class="carwebsite-layout">
+  <!-- 
+  <div class="burger-menu">
+    <div class="navbar-content" *ngIf="mobileview" style="height: 65px; background-color: blueviolet;">
+      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
+        <span class="nav-text">New Car</span>
+        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
+      </a>
+      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
+        <span class="nav-text">Used Car</span>
+        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
+      </a>
+      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
+        <span class="nav-text">Review & News</span>
+        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
+      </a>
+    </div>
+  </div> -->
+
+  <div class="nav-bar">
+    <div class="navbar-logo">
+      <img src="/asset/imageholder/pngwing.com.png" alt="logo" />
+    </div>
+    <div class="navbar-content">
+      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
+        <span class="nav-text">New Car</span>
+        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
+      </a>
+      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
+        <span class="nav-text">Used Car</span>
+        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
+      </a>
+      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
+        <span class="nav-text">Review & News</span>
+        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
+      </a>
+    </div>
+
+    <div class="navbar-rightside">
+      <div class="navbar-profile">
+        <img src="/asset/imageholder/icons8-profilelight-50.png" alt="profile" />
+      </div>
+
+      <!-- <div class="burger-menu-btn">
+        
+      </div> -->
+    </div>
+  </div>
+
+  <div class="first-content">
+    <div class="info-content">
+      <div class="explore-info">
+        <p id="first">THE NEW X7</p>
+        <p>Luxury. Power. Presence.</p>
+      </div>
+      <div class="explore-btn">
+        <button type="button">Explore</button>
+      </div>
+    </div>
+  </div>
+  <div class="second-content">
+    <div class="car-image-name">
+      <h2>{{ carinfomation[carindex]?.name }}</h2>
+    </div>
+    <div class="car-image">
+      <div class="car-arrow">
+        <img src="/asset/imageholder/icons8-back-24.png" alt="arrow" (click)="prevcar()" />
+      </div>
+      <div class="car-collection">
+        <img [src]="carcollection[carindex].caritem" alt="ferrari" />
+      </div>
+      <div class="car-arrow">
+        <img src="/asset/imageholder/icons8-forward-24.png" alt="arrow" (click)="nextcar()" />
+      </div>
+    </div>
+    <div class="car-slide-count">
+      <span
+        *ngFor="let car of carcollection; let i = index"
+        class="dot"
+        [class.active]="i === carindex"
+        (click)="goToCar(i)"
+      ></span>
+    </div>
+    <div class="car-image-info">
+      <div class="car-info">
+        <p>Top-Speed:</p>
+        <p>{{ carinfomation[carindex]?.performance }}</p>
+      </div>
+      <div class="car-info">
+        <p>Mileage:</p>
+        <p>{{ carinfomation[carindex]?.mileage }}</p>
+      </div>
+      <div class="car-info">
+        <p>Engine type:</p>
+        <p>{{ carinfomation[carindex]?.engine }}</p>
+      </div>
+      <div class="car-info">
+        <p>Price:</p>
+        <p>{{ carinfomation[carindex]?.price }}</p>
+      </div>
+    </div>
+    <div class="car-detailsuse">
+      <span>{{ carinfomation[carindex]?.information }}</span>
+    </div>
+  </div>
+  <div class="third-content">
+    <div class="about-info">
+      <!-- <div class="about-cards">same</div>         -->
+      <div class="about-cards">
+        <h3>Ferrari Cars</h3>
+        <ul>
+          <li>Ferrari Roma<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>
+            Ferrari F8 Tributo<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
+          </li>
+          <li>Ferrari 296 GTB<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>
+            Ferrari Portofino M<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
+          </li>
+          <li>
+            Ferrari 812 Superfast<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
+          </li>
+          <li>Ferrari Daytona<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>
+            Ferrari LaFerrari<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
+          </li>
+          <li>
+            Ferrari Purosangue<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
+          </li>
+          <li>Ferrari 488 GTB<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <h3>Help</h3>
+        <ul>
+          <li>Service<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Dealer Locator<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Digital Showroom<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <h3>Quick Link</h3>
+        <ul>
+          <li>Contact Us<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Privacy Policy<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Terms&Condition<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Blogs<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <h3>Social</h3>
+        <ul>
+          <li><img src="/asset/imageholder/icons8-facebook-50.png" alt="" />Facebook</li>
+          <li><img src="/asset/imageholder/icons8-x-50.png" alt="" />Twitter</li>
+          <li><img src="/asset/imageholder/icons8-instagram-50.png" alt="" />Instagram</li>
+          <li><img src="/asset/imageholder/icons8-youtube-50.png" alt="" />Youtube</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <!-- floating settings btn at bottom right -->
+    <div class="footer-links">
+      <p>Copyright © 2023 celcom solutions. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- <div class="main-info-content">
+    <router-outlet></router-outlet>
+  </div> -->
+</div>
