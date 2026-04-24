@@ -47,28 +47,106 @@
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
+  position: relative;
 }
 
 .nav-item {
   display: flex; //
   align-items: center; //
-  padding: 8px 16px;
+  padding: 5px 16px 0px 16px;
   // border: 1px solid red;
   border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
   color: aliceblue;
   text-decoration: none;
 
   &:hover {
     background-color: rgb(15, 15, 15);
-    color: #5d040d;
     border-radius: 5px;
   }
 
+  .navbar-content-car {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .nav-text {
+    font-size: 21px;
+  }
   img {
-    height: 30px;
-    width: 30px;
+    height: 35px;
+    width: 35px;
   }
 }
+.active-light {
+  height: 3px;
+  width: 82px;
+  margin-right: 36px;
+  background-color: purple;
+} 
+ #reviewid{
+    width: 149px;
+  }
+// ========== active menu dropdown====================
+.dropdown {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  height: 200px;
+  top: 100%;
+  padding: 20px;
+  // border: 1px solid blue;
+  min-width: 200px;
+  z-index: 10;
+  background-color: #1a1919;
+  // opacity: 0;
+  opacity: 0;
+  transform: translateY(15px) scale(0.98);
+  // filter: blur(4px);
+  // animation:Dropdown 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation:Dropdown 1.5s forwards;
+
+}
+
+.dropdown p {
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+
+  &:hover{
+    border-radius: 10px;
+    background-color: rgb(91, 10, 91);
+  }
+}
+
+.down-new {
+  left: 0;
+}
+
+.down-rent {
+  left: 150px;
+}
+
+.down-review {
+  left: 350px;
+}
+
+.rotate{
+  transform:rotate(180deg);
+  transition:0.3s;
+}
+
+@keyframes Dropdown {
+
+  to{
+    opacity: 1;
+    transform: translateY(20px);
+  }
+}
+// ============= dropdown end =========================
 
 .navbar-rightside {
   height: 50px;
@@ -91,7 +169,7 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  background-color:black;
+  background-color: black;
 }
 .info-content {
   height: 61%;
@@ -113,8 +191,7 @@
   letter-spacing: 1px;
 }
 #first {
-  // margin-top: 20px;
-  padding-bottom:10px ;
+  padding-bottom: 10px;
   font-size: 47px;
 }
 
@@ -140,14 +217,13 @@
     transform: translateY(20px);
   }
   to {
-    opacity: 1;   
+    opacity: 1;
     transform: translateY(0px);
   }
 }
 
-
 // =====================second-content======================
-.second-content{
+.second-content {
   height: 600px;
   width: 100%;
   display: flex;
@@ -158,43 +234,43 @@
   gap: 20px;
   background-color: black;
   // border: 1px solid white;
-  .car-image-name{
+  .car-image-name {
     position: absolute;
     top: 40px;
   }
 }
 
-.car-image{
+.car-image {
   position: absolute;
   top: 67px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.car-arrow{
+.car-arrow {
   height: 50px;
   width: 50px;
   // border: 1px solid black;
   cursor: pointer;
-  img{
+  img {
     height: 50px;
     width: 50px;
   }
 }
-.car-collection{
+.car-collection {
   height: 250px;
   width: 777px;
   display: flex;
   align-items: center;
   justify-content: center;
   // border:2px solid white ;
-  span{
+  span {
     color: black;
   }
-  img{
+  img {
     height: 400px;
     width: auto;
-    transition: opacity 0.4s ease;  
+    transition: opacity 0.4s ease;
   }
 }
 
@@ -210,7 +286,7 @@
 .dot {
   height: 8px;
   width: 8px;
-  background-color: rgba(255,255,255,0.4);
+  background-color: rgba(255, 255, 255, 0.4);
   border-radius: 50%;
   cursor: pointer;
   transition: 0.3s;
@@ -226,7 +302,7 @@
   border-radius: 5px;
 }
 // ====================================================
-.car-image-info{
+.car-image-info {
   position: absolute;
   bottom: 189px;
   height: 100px;
@@ -238,13 +314,21 @@
   padding: 10px;
 }
 
-.car-info{
-    height: 58px;
-    width: 220px;
+.car-info {
+  height: 58px;
+  width: 100%;
   // border: 1px solid white;
+  .car-header {
+    font-size: 24px;
+    padding-bottom: 10px;
+  }
+  .car-data {
+    font-size: 14px;
+    padding-left: 40px;
+  }
 }
 
-.car-detailsuse{
+.car-detailsuse {
   position: absolute;
   bottom: 100px;
   height: 70px;
@@ -253,14 +337,15 @@
   // border: 1px solid white;
 }
 // ========================ends============================
+
 // ============================third-content======================
-.third-content{
+.third-content {
   height: 400px;
   width: 100%;
-  background-color:rgb(91, 91, 91);
+  background-color: rgb(91, 91, 91);
 }
 
-.about-info{
+.about-info {
   height: 100%;
   width: 100%;
   display: flex;
@@ -269,7 +354,7 @@
   padding: 40px;
 }
 
-.about-cards{
+.about-cards {
   height: auto;
   width: 220px;
   display: flex;
@@ -277,7 +362,7 @@
   flex-direction: column;
   justify-content: flex-start;
   // border: 1px solid blue;
-  li{   
+  li {
     list-style: none;
     width: 100%;
     display: flex;
@@ -288,27 +373,29 @@
     cursor: pointer;
     transition: all 0.3s ease;
 
-    &:hover{
+    &:hover {
       transform: translateY(-2px);
     }
 
-    img{
+    img {
       height: 20px;
       width: 20px;
     }
   }
-  h3{
+  h3 {
     font-size: 24px;
     padding-bottom: 15px;
   }
 }
+
+// =========================3rd end =============================
 
 /* Footer */
 .footer {
   // font-family: 'poppins-medium';
   display: flex;
   justify-content: flex-end;
-  padding: 19px 16px 5px;
+  padding: 6px 16px 5px;
   position: relative;
   background-color: black;
   .footer-links {
@@ -328,6 +415,7 @@
   }
 }
 
+// ============responsive layout =============================
 @media (max-width: 590px) {
   .carwebsite-layout {
     width: 100%;

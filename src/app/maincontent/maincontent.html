@@ -1,5 +1,5 @@
 <div class="carwebsite-layout">
-  <!---
+  <!--
   <div class="burger-menu">
     <div class="navbar-content" *ngIf="mobileview" style="height: 65px; background-color: blueviolet;">
       <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
@@ -22,18 +22,57 @@
       <img src="/asset/imageholder/pngwing.com.png" alt="logo" />
     </div>
     <div class="navbar-content">
-      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
-        <span class="nav-text">New Car</span>
-        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
+      <div routerLinkActive="active" class="nav-item" (click)="togglemenu('new')">
+        <div class="navbar-content-car">
+          <span class="nav-text">New Car</span>
+          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" 
+                [class.rotate]="activemenu === 'new'"/>
+        </div>
+        <div class="active-light" *ngIf="activemenu ==='new'"></div>
+      </div>
+      <div class="dropdown down-new" *ngIf="activemenu === 'new'">
+        <p>find new car</p>
+        <p>upcoming car</p>
+        <p>new launches</p>
+        <p>electric cars</p>
+        <p>find dealers</p>
+        <p>image</p>
+        <p>new car offer</p>
+        <p>videos</p>
+        <p>popular car</p>
+      </div>
+
+      <div routerLinkActive="active" class="nav-item" (click)="togglemenu('rent')">
+        <div class="navbar-content-car">
+          <span class="nav-text">Rent Car</span>
+          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" 
+                [class.rotate]="activemenu === 'rent'"/>
+        </div>
+
+        <div class="active-light" *ngIf="activemenu === 'rent'"></div>
+      </div>
+      <div class="dropdown down-rent" *ngIf="activemenu === 'rent'">
+        <p>compare cars</p>
+        <p>popular car</p>
+        <p>image</p>
+        <p>find dealers</p>
+      </div>
+
+      <a routerLinkActive="active" class="nav-item" (click)="togglemenu('review')">
+        <div class="navbar-content-car">
+          <span class="nav-text">Review & News</span>
+          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" 
+              [class.rotate]="activemenu === 'review'"/>
+        </div>
+
+        <div class="active-light" id="reviewid" *ngIf="activemenu === 'review'"></div>
       </a>
-      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
-        <span class="nav-text">Used Car</span>
-        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
-      </a>
-      <a routerLink="/maincontent" routerLinkActive="active" class="nav-item">
-        <span class="nav-text">Review & News</span>
-        <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" />
-      </a>
+      <div class="dropdown down-review" *ngIf="activemenu === 'review'">
+        <p>news</p>
+        <p>user review</p>
+        <p>expect review</p>
+        <p>special report</p>
+      </div>
     </div>
 
     <div class="navbar-rightside">
@@ -83,20 +122,20 @@
     </div>
     <div class="car-image-info">
       <div class="car-info">
-        <p>Top-Speed:</p>
-        <p>{{ carinfomation[carindex]?.performance }}</p>
+        <p class="car-header">Performance:</p>
+        <p class="car-data">{{ carinfomation[carindex]?.performance }}</p>
       </div>
       <div class="car-info">
-        <p>Mileage:</p>
-        <p>{{ carinfomation[carindex]?.mileage }}</p>
+        <p class="car-header">Mileage:</p>
+        <p class="car-data">{{ carinfomation[carindex]?.mileage }}</p>
       </div>
       <div class="car-info">
-        <p>Engine type:</p>
-        <p>{{ carinfomation[carindex]?.engine }}</p>
+        <p class="car-header">Engine type:</p>
+        <p class="car-data">{{ carinfomation[carindex]?.engine }}</p>
       </div>
       <div class="car-info">
-        <p>Price:</p>
-        <p>{{ carinfomation[carindex]?.price }}</p>
+        <p class="car-header">Price:</p>
+        <p class="car-data">{{ carinfomation[carindex]?.price }}</p>
       </div>
     </div>
     <div class="car-detailsuse">
