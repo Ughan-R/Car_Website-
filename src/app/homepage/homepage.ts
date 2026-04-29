@@ -50,6 +50,7 @@ export class Homepage {
 
   ngOnInit() {
     this.getcarinformation();
+
     this.trigger();
   }
 

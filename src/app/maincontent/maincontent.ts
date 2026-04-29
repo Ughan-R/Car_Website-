@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, HostListener } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Route, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 @Component({
@@ -11,6 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 })
 export class Maincontent {
  
+  // constructor(private routes:Router){}
   // dropdown for navbarr
 
   activemenu: string | null = null;
@@ -21,6 +22,10 @@ export class Maincontent {
     } else {
       this.activemenu = menu;
     }
+  }
+
+  videos(){
+   window.open('https://www.youtube.com/watch?v=c_67jy3OqqQ');
   }
 
   @HostListener('document:click', ['$event']) // tothe make the targeted container to be user clicked so when user click other container it will close automatically
