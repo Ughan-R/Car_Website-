@@ -1,6 +1,7 @@
 import { RedirectCommand, Routes } from '@angular/router';
 import { Maincontent } from './maincontent';
 import { Homepage } from '../homepage/homepage';
+import { Seperatecar } from '../seperatecar/seperatecar';
 
 
 export let maincontentRoutes: Routes = [
@@ -10,6 +11,7 @@ export let maincontentRoutes: Routes = [
     children: [ 
       {path:'',redirectTo:'homepage',pathMatch:'full'},
       { path: 'homepage', component: Homepage },
+      {path:'eachcar',component:Seperatecar}
     ],
   },
 ];
