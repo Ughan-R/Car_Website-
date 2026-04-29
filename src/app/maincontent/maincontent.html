@@ -14,15 +14,15 @@
         <div class="active-light" *ngIf="activemenu ==='new'"></div>
       </div>
       <div class="dropdown down-new" *ngIf="activemenu === 'new'">
-        <p>find new car</p>
-        <p>upcoming car</p>
-        <p>new launches</p>
-        <p>electric cars</p>
-        <p>find dealers</p>
-        <p>image</p>
-        <p>new car offer</p>
-        <p>videos</p>
-        <p>popular car</p>
+        <p>Find New Car</p>
+        <p>Upcoming Car</p>
+        <p>New Launches</p>
+        <p>Electric Cars</p>
+        <p>Find Dealers</p>
+        <p>Image</p>
+        <p>New Car Offer</p>
+        <p>Videos</p>
+        <p>Popular Car</p>
       </div>
 
       <div routerLinkActive="active" class="nav-item" (click)="togglemenu('rent')">
@@ -35,10 +35,10 @@
         <div class="active-light" *ngIf="activemenu === 'rent'"></div>
       </div>
       <div class="dropdown down-rent" *ngIf="activemenu === 'rent'">
-        <p>compare cars</p>
-        <p>popular car</p>
-        <p>image</p>
-        <p>find dealers</p>
+        <p>Compare Cars</p>
+        <p>Popular Car</p>
+        <p>Image</p>
+        <p>Find Dealers</p>
       </div>
 
       <a routerLinkActive="active" class="nav-item" (click)="togglemenu('review')">
@@ -51,28 +51,31 @@
         <div class="active-light" id="reviewid" *ngIf="activemenu === 'review'"></div>
       </a>
       <div class="dropdown down-review" *ngIf="activemenu === 'review'">
-        <p>news</p>
-        <p>user review</p>
-        <p>expect review</p>
-        <p>special report</p>
+        <p>News</p>
+        <p>User Review</p>
+        <p>Expect Review</p>
+        <p>Special Report</p>
       </div>
     </div>
 
     <div class="navbar-rightside">
       <div class="navbar-profile">
-        <img src="/asset/imageholder/icons8-profilelight-50.png" alt="profile" />
+        <!-- <img src="/asset/imageholder/icons8-profilelight-50.png" alt="profile" /> -->
       </div>
 
     </div>
   </div>
 
+  <!--other components display here  -->
   <div class="main-info-content">
     <router-outlet></router-outlet>
   </div>
+
+
   <footer class="footer">
     <!-- floating settings btn at bottom right -->
     <div class="footer-links">
-      <p>Copyright © 2023 celcom solutions. All Rights Reserved.</p>
+      <p>Copyright © 2023 Meow. All Rights Reserved.</p>
     </div>
   </footer>
 

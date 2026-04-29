@@ -1,18 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, HostListener } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-// import { Serviceapi } from './callapi/serviceapi';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
-
-interface carinformation {
-  name: string;
-  performance: string;
-  mileage: string;
-  engine: string;
-  price: string;
-  information: string;
-}
 @Component({
   selector: 'app-maincontent',
   imports: [RouterLink, RouterLinkActive, CommonModule, MatButtonModule, MatInputModule, RouterOutlet],

@@ -8,7 +8,7 @@
   background-image: url('/asset/imageholder/samuele-errico-piccarini-FMbWFDiVRPs-unsplash.jpg');
   background-position: center;
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   background-color: black;
 }
 .info-content {
@@ -20,9 +20,11 @@
   align-items: flex-start;
   justify-content: center;
   flex-direction: column;
-  padding: 0px 40px;
+  padding: 0px 40px 0px 100px;
+  // padding-right: 40px;
   gap: 20px;
   top: 45px;
+  // margin-left: 70px;
   animation: fadein 2s ease-in-out;
 }
 
@@ -41,6 +43,7 @@
   color: black;
   border: none;
   font-size: 14px;
+  font-weight: bolder;
   cursor: pointer;
   transition: 0.4s;
 
@@ -76,13 +79,20 @@
   // border: 1px solid white;
   .car-image-name {
     position: absolute;
-    top: 40px;
+    top: 100px;
   }
 }
 
+.sc-topheader{
+  position: absolute;
+  top: 35px;
+  p{
+    font-size: 45px;
+  }
+}
 .car-image {
   position: absolute;
-  top: 67px;
+  top: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,10 +127,11 @@
 .fade {
   opacity: 0;
 }
-// ================================================
+// ===============Slide dot.=================================
 .car-slide-count {
   display: flex;
-  gap: 8px;
+  gap: 9px;
+  margin-top: 67px;
 }
 
 .dot {
@@ -141,12 +152,12 @@
   width: 20px;
   border-radius: 5px;
 }
-// ====================================================
+// ==============Slide dot ends======================================
 .car-image-info {
   position: absolute;
-  bottom: 189px;
+  bottom: 140px;
   height: 100px;
-  width: 96%;
+  width: 98%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -158,19 +169,19 @@
   height: 58px;
   width: 100%;
   // border: 1px solid white;
-  .car-header {
-    font-size: 24px;
+  .car-header {    
+    font-size: 14px;
     padding-bottom: 10px;
   }
   .car-data {
-    font-size: 14px;
-    padding-left: 40px;
+    font-size: 24px;
+    // padding-bottom: 10px;
   }
 }
 
 .car-detailsuse {
   position: absolute;
-  bottom: 100px;
+  bottom: 20px;
   height: 70px;
   width: 82%;
 
@@ -227,3 +238,74 @@
     padding-bottom: 15px;
   }
 }
+// ================third ends ==================================
+// =====================firstsecond starts ==========================
+
+.firstsecond-content{
+  height: 400px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  // border: 1px solid blue;
+  background-color: black;
+}
+.fs-topheader{
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 130px;
+  width: 85%;
+  top: 30px;
+  gap: 35px;
+  // border: 1px solid red;
+  .fs-text{
+    font-size: 45px;
+  }
+  .fs-textp{
+    width: 49%;
+    gap: 5px;
+    flex-wrap: wrap;
+    #fs-textp-second{
+      padding-left: 46px;
+      padding-top: 5px;
+    }
+  }
+}
+
+.fs-features{
+  position:absolute;
+  bottom: 20px;
+  height: 220px;
+  width: 100%;
+  // border: 1px solid pink;
+  display: flex;
+  align-items: center;
+  padding:0px 20px;
+  justify-content:center ;
+  gap: 20px;
+}
+.fs-cards{
+  padding: 30px 20px;
+  // border: 1px solid white;
+  .fs-number{
+    padding-bottom: 20px;
+  }
+  .card-header{
+    padding-bottom:15px;
+  }
+}
+.features-card{
+  height: 200px;
+  width: 350px;
+  background-image: linear-gradient(to right,rgb(101, 100, 100) , black);
+  // border: 1px solid green;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+// =====================firstsecond ends================================
