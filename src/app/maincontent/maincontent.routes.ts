@@ -9,9 +9,11 @@ export let maincontentRoutes: Routes = [
     path: '',
     component: Maincontent,
     children: [ 
-      {path:'',redirectTo:'eachcar/id',pathMatch:'full'},
+      {path:'',redirectTo:'homepage',pathMatch:'full'},
       { path: 'homepage', component: Homepage },
-      {path:'eachcar/id',component:Seperatecar}
+      // {path:'car',component:Seperatecar},
+      {path:'car/:id',component:Seperatecar},
     ],
-  },
+  }
+
 ];

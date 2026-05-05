@@ -51,7 +51,7 @@ export class Homepage {
   ngOnInit() {
     this.getcarinformation();
 
-    this.trigger();
+    // this.trigger();
   }
 
   carinfomation: carinformation[] = [];
@@ -88,20 +88,20 @@ export class Homepage {
     this.carindex = index;
   }
 
-  // Auto-slide
-  interval: any;
-  trigger() {
-    this.stopAutoSlide(); // prevents duplicates
-    this.interval = setInterval(() => {
-      this.nextcar();
-      this.crd.detectChanges();
-    }, 5000); //5s
-  }
+  // // Auto-slide
+  // interval: any;
+  // trigger() {
+  //   this.stopAutoSlide(); // prevents duplicates
+  //   this.interval = setInterval(() => {
+  //     this.nextcar();
+  //     this.crd.detectChanges();
+  //   }, 5000); //5s
+  // }
 
-  stopAutoSlide() {
-    if (this.interval) {
-      clearInterval(this.interval);
-    }
-  }
+  // stopAutoSlide() {
+  //   if (this.interval) {
+  //     clearInterval(this.interval);
+  //   }
+  // }
 }
 

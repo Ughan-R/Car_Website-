@@ -1,7 +1,7 @@
 <div class="carwebsite-layout">
 
   <div class="nav-bar">
-    <div class="navbar-logo">
+    <div class="navbar-logo" routerLink="homepage">
       <img src="/asset/imageholder/pngwing.com.png" alt="logo" />
     </div>
     <div class="navbar-content">
@@ -76,17 +76,17 @@
     <!-- <div class="about-cards">same</div>  -->
     <div class="about-cards">
       <h3>Ferrari Cars</h3>
-      <ul>
-        <li>Ferrari Roma<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Ferrari F8 Tributo<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Ferrari 296 GTB<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>
+      <ul (click)="scrollToTop()">
+        <li (click)="carswitch('1')">Ferrari Roma<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        <li (click)="carswitch('2')">Ferrari F8 Tributo<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        <li (click)="carswitch('3')">Ferrari 296 GTB<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        <li (click)="carswitch('4')">
           Ferrari Portofino M<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
         </li>
-        <li>
+        <li (click)="carswitch('5')">
           Ferrari 812 Superfast<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
         </li>
-        <li>Ferrari Daytona<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        <li (click)="carswitch('6')">Ferrari Daytona<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
         <li>Ferrari LaFerrari<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
         <li>Ferrari Purosangue<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
         <li>Ferrari 488 GTB<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
@@ -115,7 +115,7 @@
         <li><img src="/asset/imageholder/icons8-facebook-50.png" alt="" />Facebook</li>
         <li><img src="/asset/imageholder/icons8-x-50.png" alt="" />Twitter</li>
         <li><img src="/asset/imageholder/icons8-instagram-50.png" alt="" />Instagram</li>
-        <li><img src="/asset/imageholder/icons8-youtube-50.png" alt="" />Youtube</li>
+        <li (click)="videos()"><img src="/asset/imageholder/icons8-youtube-50.png" alt="" />Youtube</li>
       </ul>
     </div>
   </div>

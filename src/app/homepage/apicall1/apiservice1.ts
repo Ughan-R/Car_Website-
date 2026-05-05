@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class Apiservice1 {
-    private carurl="";
+    private carurl="https://69f2eaefb15130b973534f59.mockapi.io/carapi";
     private url = "https://69e714c268208c1debe848cd.mockapi.io/carwebsite/carinfomation"
 
   constructor(private http:HttpClient){}
@@ -17,7 +17,7 @@ export class Apiservice1 {
   getcarurl(){
     return this.http.get(this.carurl);
   }
-  getcardataById(id:number){
+  getcardataById(id:string){
     return this.http.get(`${this.carurl}/${id}`);
   }
 }

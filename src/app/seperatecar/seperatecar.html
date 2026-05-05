@@ -1,19 +1,19 @@
-<div class="newcar-topcontent">
+<div class="newcar-topcontent"  [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carimagetop +')' : 'none'}">
     <div class="tc-headertext">
-        <p>ferrari ramo</p>
+        <p>{{cardetails.carname}}</p>
     </div>
 </div>
-<div class="car-frontimage">
+<div class="car-frontimage" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carfrontimage +')' : 'none'}">
     <div class="car-details">
         <p>car description</p>
     </div>
 </div>
-<div class="car-interior">
+<div class="car-interior" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carinterior +')' : 'none'}">
     <div class="interior-details">
         <p>Eyes on the road , Hands on the wheel</p>
     </div>
 </div>
-<div class="car-engine">
+<div class="car-engine"[ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carengin +')' : 'none'}">
     <div class="engine-details">
         <p>Engine</p>
     </div>

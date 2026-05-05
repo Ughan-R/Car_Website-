@@ -11,7 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 })
 export class Maincontent {
  
-  // constructor(private routes:Router){}
+  constructor(private routes:Router){}
   // dropdown for navbarr
 
   activemenu: string | null = null;
@@ -22,6 +22,10 @@ export class Maincontent {
     } else {
       this.activemenu = menu;
     }
+  }
+
+  carswitch(id:string){
+    this.routes.navigate(['/maincontent/car',id]);
   }
 
   videos(){
@@ -36,4 +40,11 @@ export class Maincontent {
       this.activemenu = null;
     }
   }
+
+  scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth' // optional animation
+  });
+}
 }
