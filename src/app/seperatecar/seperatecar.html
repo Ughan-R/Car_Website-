@@ -5,16 +5,19 @@
 </div>
 <div class="car-frontimage" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carfrontimage +')' : 'none'}">
     <div class="car-details">
+        <h2>Overview</h2>
         <p>car description</p>
     </div>
 </div>
 <div class="car-interior" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carinterior +')' : 'none'}">
     <div class="interior-details">
-        <p>Eyes on the road , Hands on the wheel</p>
+        <h2>interior</h2>
+        <p>Eyes on the road ,Hands on the wheel</p>
     </div>
 </div>
-<div class="car-engine"[ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carengin +')' : 'none'}">
+<div class="car-engine" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carengin +')' : 'none'}">
     <div class="engine-details">
+        <h2>Engine</h2>
         <p>Engine</p>
     </div>
 </div>

@@ -14,15 +14,13 @@
         <div class="active-light" *ngIf="activemenu ==='new'"></div>
       </div>
       <div class="dropdown down-new" *ngIf="activemenu === 'new'">
+        <p (click)="gotopopularcar()">Popular Car</p>
         <p>Find New Car</p>
-        <p>Upcoming Car</p>
         <p>New Launches</p>
         <p>Electric Cars</p>
         <p>Find Dealers</p>
         <p>Image</p>
-        <p>New Car Offer</p>
         <p (click)="videos()">Videos</p>
-        <p>Popular Car</p>
       </div>
 
       <div routerLinkActive="active" class="nav-item" (click)="togglemenu('rent')">

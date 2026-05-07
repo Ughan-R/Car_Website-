@@ -47,4 +47,8 @@ export class Maincontent {
     behavior: 'smooth' // optional animation
   });
 }
+
+gotopopularcar(){
+  this.routes.navigate(['/maincontent/popularcar']);
+}
 }

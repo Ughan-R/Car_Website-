@@ -4,7 +4,7 @@
   width: 100%;
   margin-top: 60px;
   background-color: black;
-  color: rgb(161, 21, 21);
+  // color: rgb(161, 21, 21);
   // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-blackbackground.png);
   background-repeat: no-repeat;
   background-size: cover;
@@ -14,75 +14,145 @@
   // align-items: center;
 }
 
+/* Add overlay for readability */
+.newcar-topcontent::before,
+.car-frontimage::before,
+.car-interior::before,
+.car-engine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
 .tc-headertext {
   position: absolute;
-  top: 100px;
-  left: 50px;
+  top: 90px;
+  left: 58px;
+  font-family: "trinos-fonts";
+  font-size: 32px;
   height: 100px;
-  width: 150px;
-  border: 1px solid blue;
-}
-
-.car-frontimage {
-  position: relative;
-  height: 580px;
-  width: 100%;
+  width: 800px;
+  display: flex;
+  align-items: center;
+  color: aliceblue;
+  z-index: 1; //
   // border: 1px solid blue;
-  background-color: black;
-  // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-front.png);
-  background-position: -100% center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  .car-details {
-    position: absolute;
-    height: 100px;
-    width: 100px;
-    border: 1px solid pink;
-    right: 100px;
-    top: 100px;
-  }
 }
 
-.car-interior {
-  position: relative;
-  height: 580px;
-  width: 100%;
-  // top: 50px;
-  background-color: black;
-  // display: flex;
-  // justify-content: center;
-  // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-interior.png);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  .interior-details {
-    position: absolute;
-    height: 100px;
-    width: 150px;
-    top: 100px;
-    left: 50px;
-    border: 1px solid blue;
-  }
-}
+// .car-frontimage {
+//   position: relative;
+//   height: 580px;
+//   width: 100%;
+//   // border: 1px solid blue;
+//   background-color: black;
+//   // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-front.png);
+//   background-position: -100% center;
+//   background-repeat: no-repeat;
+//   background-size: contain;
+//   .car-details {
+//     position: absolute;
+//     height: 100px;
+//     width: 100px;
+//     border: 1px solid pink;
+//     right: 100px;
+//     top: 100px;
+//   }
+// }
 
+// .car-interior {
+//   position: relative;
+//   height: 580px;
+//   width: 100%;
+//   // top: 50px;
+//   background-color: black;
+//   // display: flex;
+//   // justify-content: center;
+//   // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-interior.png);
+//   background-position: center;
+//   background-repeat: no-repeat;
+//   background-size: cover;
+//   .interior-details {
+//     position: absolute;
+//     height: 100px;
+//     width: 150px;
+//     top: 100px;
+//     left: 50px;
+//     border: 1px solid blue;
+//   }
+// }
+
+// .car-engine {
+//   position: relative;
+//   height: 580px;
+//   width: 100%;
+//   // top: 50px;
+//   background-color: black;
+//   // display: flex;
+//   // justify-content: center;
+//   // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-engine.png);
+//   background-position: center;
+//   background-repeat: no-repeat;
+//   background-size: cover;
+//   .engine-details{
+//     position: absolute;
+//     top: 100px;
+//     left: 50px;
+//     height: 100px;
+//     width: 150px;
+//     border: 1px solid pink;
+//   }
+// }
+
+
+.car-frontimage,
+.car-interior,
 .car-engine {
   position: relative;
   height: 580px;
   width: 100%;
-  // top: 50px;
   background-color: black;
-  // display: flex;
-  // justify-content: center;
-  // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-engine.png);
-  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  .engine-details{
-    position: absolute;
-    top: 100px;
-    left: 50px;
-    height: 100px;
-    width: 150px;
-    border: 1px solid pink;
+  background-position: center;
+}
+
+/* FIX: remove weird -100% positioning */
+.car-frontimage {
+  background-position: center;
+}
+
+.car-details,
+.interior-details,
+.engine-details {
+  position: absolute;
+  top: 100px;
+  left: 50px;
+  max-width: 300px;
+  color: white;
+  z-index: 1;
+  line-height: 1.5;
+}
+
+/* Align front section text to right */
+.car-frontimage .car-details {
+  right: 100px;
+  left: auto;
+}
+
+
+.car-details,
+.interior-details,
+.engine-details,
+.tc-headertext {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

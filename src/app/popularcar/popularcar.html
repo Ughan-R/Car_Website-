@@ -1,0 +1,38 @@
+<div class="popularcar-layout">
+    <div class="card-filter">
+        <p>filter layout</p>
+    </div>
+    <div class="car-card-layout">
+        <div class="car-cards" *ngFor="let cardetail of cardetailsinfo">
+            <div class="car-image">
+                <img [src]="cardetail.cardetails.image" alt="car-image">
+            </div>
+            <div class="car-details">
+                <div class="car-title">
+                    <div class="car-name">
+                        <p class="sizesm">Ferrari</p>
+                        <p class="sizebg">{{cardetail?.cardetails.name}}</p>
+                    </div>
+                    <div class="car-price">
+                        <p class="sizesm">Price</p>
+                        <p class="sizebg">${{cardetail?.cardetails.price}}</p>
+                    </div>
+                </div>
+                <div class="car-power">
+                    <div class="power">
+                         <p class="sizesm">power</p>
+                         <p class="sizebg">{{cardetail?.cardetails.power}}</p>
+                    </div>
+                    <div class="milage">
+                        <p class="sizesm">milage</p>
+                        <p class="sizebg">{{cardetail?.cardetails.milage}}</p>
+                    </div>
+                    <div class="top-speed">
+                        <p class="sizesm">top speed</p>
+                        <p class="sizebg">{{cardetail?.cardetails.topspeed}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+.popularcar-layout{
+    margin-top: 60px;
+    height:100%;
+    width: 100%;
+    background-color: black;
+    padding:20px;
+}
+
+.car-card-layout{
+    height: 100%;
+    width: 100%;
+    border: 2px solid white;
+    padding:20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.car-cards{
+    position: relative;
+    // height: 315px;
+    // width: 320px;
+    height: 340px;
+    width: 500px;
+    border: 1px solid rgb(79, 79, 79);
+    // padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 10px;
+}
+
+.car-image{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 130px;
+    width: 97%;
+    // border: 1px solid blue;
+    top:10px ;
+    img{
+    height: 200px;
+    width: 330px;
+        // object-fit: cover;
+    }
+}
+
+.car-details{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 163px;
+    width: 97%;
+    // border: 1px solid pink;
+    bottom: 5px;
+}
+
+.car-title{
+    padding:0px 20px 0px 20px ;
+    height: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sizesm{
+    font-size: 12px;
+}
+.sizebg{
+    font-size: 18px;
+}
+.car-power{
+    // padding:0px 10px 0px 10px ;
+    height: 50px;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top:21px;
+    border-top: 1px solid rgb(61, 61, 61);
+    padding: 10px 20px;
+}
