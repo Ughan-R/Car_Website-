@@ -1,132 +1,186 @@
 <div class="carwebsite-layout">
 
-  <div class="nav-bar">
+  <nav class="nav-bar" [class.scrolled]="isScrolled">
     <div class="navbar-logo" routerLink="homepage">
-      <img src="/asset/imageholder/pngwing.com.png" alt="logo" />
+      <img src="/asset/imageholder/pngwing.com.png" alt="CarLux Logo" />
     </div>
+
     <div class="navbar-content">
-      <div routerLinkActive="active" class="nav-item" (click)="togglemenu('new')">
+      <div class="nav-item" (click)="togglemenu('new')" [class.active-item]="activemenu === 'new'">
         <div class="navbar-content-car">
           <span class="nav-text">New Car</span>
-          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" 
-                [class.rotate]="activemenu === 'new'"/>
+          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="expand"
+               [class.rotate]="activemenu === 'new'" />
         </div>
-        <div class="active-light" *ngIf="activemenu ==='new'"></div>
+        <div class="active-light" *ngIf="activemenu === 'new'"></div>
       </div>
       <div class="dropdown down-new" *ngIf="activemenu === 'new'">
-        <p (click)="gotopopularcar()">Popular Car</p>
-        <p>Find New Car</p>
-        <p>New Launches</p>
-        <p>Electric Cars</p>
-        <p>Find Dealers</p>
-        <p>Image</p>
-        <p (click)="videos()">Videos</p>
+        <div class="dropdown-section">
+          <p class="dropdown-label">Browse</p>
+          <p class="dropdown-item" (click)="gotopopularcar()">
+            <span class="dot-accent"></span>Popular Cars
+          </p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>Find New Car
+          </p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>New Launches
+          </p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>Electric Cars
+          </p>
+        </div>
+        <div class="dropdown-section">
+          <p class="dropdown-label">Discover</p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>Find Dealers
+          </p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>Gallery
+          </p>
+          <p class="dropdown-item" (click)="videos()">
+            <span class="dot-accent"></span>Videos
+          </p>
+        </div>
       </div>
 
-      <div routerLinkActive="active" class="nav-item" (click)="togglemenu('rent')">
+      <div class="nav-item" (click)="togglemenu('rent')" [class.active-item]="activemenu === 'rent'">
         <div class="navbar-content-car">
           <span class="nav-text">Rent Car</span>
-          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" 
-                [class.rotate]="activemenu === 'rent'"/>
+          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="expand"
+               [class.rotate]="activemenu === 'rent'" />
         </div>
-
         <div class="active-light" *ngIf="activemenu === 'rent'"></div>
       </div>
       <div class="dropdown down-rent" *ngIf="activemenu === 'rent'">
-        <p>Compare Cars</p>
-        <p>Popular Car</p>
-        <p>Image</p>
-        <p>Find Dealers</p>
+        <div class="dropdown-section">
+          <p class="dropdown-item" (click)="gotopopularcar()">
+            <span class="dot-accent"></span>Popular Cars
+          </p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>Compare Cars
+          </p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>Gallery
+          </p>
+          <p class="dropdown-item">
+            <span class="dot-accent"></span>Find Dealers
+          </p>
+        </div>
       </div>
 
-      <a routerLinkActive="active" class="nav-item" (click)="togglemenu('review')">
+      <div class="nav-item" (click)="togglemenu('review')" [class.active-item]="activemenu === 'review'">
         <div class="navbar-content-car">
           <span class="nav-text">Review & News</span>
-          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="d" 
-              [class.rotate]="activemenu === 'review'"/>
+          <img src="/asset/imageholder/icons8-expand-lightarrow-48.png" alt="expand"
+               [class.rotate]="activemenu === 'review'" />
         </div>
-
-        <div class="active-light" id="reviewid" *ngIf="activemenu === 'review'"></div>
-      </a>
+        <div class="active-light" *ngIf="activemenu === 'review'"></div>
+      </div>
       <div class="dropdown down-review" *ngIf="activemenu === 'review'">
-        <p>News</p>
-        <p>User Review</p>
-        <p>Expect Review</p>
-        <p>Special Report</p>
+        <div class="dropdown-section">
+          <p class="dropdown-item"><span class="dot-accent"></span>Latest News</p>
+          <p class="dropdown-item"><span class="dot-accent"></span>User Reviews</p>
+          <p class="dropdown-item"><span class="dot-accent"></span>Expert Reviews</p>
+          <p class="dropdown-item"><span class="dot-accent"></span>Special Reports</p>
+        </div>
       </div>
     </div>
 
     <div class="navbar-rightside">
-      <div class="navbar-profile">
-        <!-- <img src="/asset/imageholder/icons8-profilelight-50.png" alt="profile" /> -->
+      <button class="nav-cta" (click)="gotopopularcar()">Explore Cars</button>
+      <!-- Hamburger for mobile -->
+      <div class="hamburger" (click)="toggleMobileMenu()" [class.open]="mobileMenuOpen">
+        <span></span><span></span><span></span>
       </div>
-
     </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" *ngIf="mobileMenuOpen">
+    <p (click)="gotopopularcar(); toggleMobileMenu()">Popular Cars</p>
+    <p (click)="toggleMobileMenu()">New Launches</p>
+    <p (click)="toggleMobileMenu()">Electric Cars</p>
+    <p (click)="toggleMobileMenu()">Find Dealers</p>
+    <p (click)="toggleMobileMenu()">News & Reviews</p>
+    <p (click)="videos(); toggleMobileMenu()">Videos</p>
   </div>
 
-  <!--other components display here  -->
   <div class="main-info-content">
     <router-outlet></router-outlet>
   </div>
-  
-<div class="third-content">
-  <div class="about-info">
-    <!-- <div class="about-cards">same</div>  -->
-    <div class="about-cards">
-      <h3>Ferrari Cars</h3>
-      <ul (click)="scrollToTop()">
-        <li (click)="carswitch('1')">Ferrari Roma<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li (click)="carswitch('2')">Ferrari F8 Tributo<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li (click)="carswitch('3')">Ferrari 296 GTB<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li (click)="carswitch('4')">
-          Ferrari Portofino M<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
-        </li>
-        <li (click)="carswitch('5')">
-          Ferrari 812 Superfast<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" />
-        </li>
-        <li (click)="carswitch('6')">Ferrari Daytona<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Ferrari LaFerrari<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Ferrari Purosangue<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Ferrari 488 GTB<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-      </ul>
+
+  <!-- Footer info section -->
+  <div class="third-content">
+    <div class="footer-brand">
+      <img src="/asset/imageholder/pngwing.com.png" alt="CarLux Logo" class="footer-logo" />
+      <p class="footer-tagline">Luxury. Power. Presence.</p>
     </div>
-    <div class="about-cards">
-      <h3>Help</h3>
-      <ul>
-        <li>Service<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Dealer Locator<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Digital Showroom<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-      </ul>
-    </div>
-    <div class="about-cards">
-      <h3>Quick Link</h3>
-      <ul>
-        <li>Contact Us<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Privacy Policy<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Terms&Condition<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-        <li>Blogs<img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
-      </ul>
-    </div>
-    <div class="about-cards">
-      <h3>Social</h3>
-      <ul>
-        <li><img src="/asset/imageholder/icons8-facebook-50.png" alt="" />Facebook</li>
-        <li><img src="/asset/imageholder/icons8-x-50.png" alt="" />Twitter</li>
-        <li><img src="/asset/imageholder/icons8-instagram-50.png" alt="" />Instagram</li>
-        <li (click)="videos()"><img src="/asset/imageholder/icons8-youtube-50.png" alt="" />Youtube</li>
-      </ul>
+    <div class="about-info">
+      <div class="about-cards">
+        <h3>Ferrari Models</h3>
+        <ul>
+          <li (click)="carswitch('1'); scrollToTop()">Ferrari Roma <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li (click)="carswitch('2'); scrollToTop()">Ferrari F8 Tributo <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li (click)="carswitch('3'); scrollToTop()">Ferrari 296 GTB <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li (click)="carswitch('4'); scrollToTop()">Ferrari Portofino M <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li (click)="carswitch('5'); scrollToTop()">Ferrari 812 Superfast <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li (click)="carswitch('6'); scrollToTop()">Ferrari Daytona <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Ferrari LaFerrari <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Ferrari Purosangue <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Ferrari 488 GTB <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <h3>Help</h3>
+        <ul>
+          <li>Service <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Dealer Locator <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Digital Showroom <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <h3>Quick Links</h3>
+        <ul>
+          <li>Contact Us <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Privacy Policy <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Terms & Conditions <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+          <li>Blog <img src="/asset/imageholder/icons8-right-arrow-48.png" alt="" /></li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <h3>Follow Us</h3>
+        <ul class="social-links">
+          <li>
+            <img src="/asset/imageholder/icons8-facebook-50.png" alt="Facebook" />
+            <span>Facebook</span>
+          </li>
+          <li>
+            <img src="/asset/imageholder/icons8-x-50.png" alt="Twitter" />
+            <span>Twitter</span>
+          </li>
+          <li>
+            <img src="/asset/imageholder/icons8-instagram-50.png" alt="Instagram" />
+            <span>Instagram</span>
+          </li>
+          <li (click)="videos()">
+            <img src="/asset/imageholder/icons8-youtube-50.png" alt="YouTube" />
+            <span>YouTube</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
-</div>
-
-
 
   <footer class="footer">
-    <!-- floating settings btn at bottom right -->
-    <div class="footer-links">
-      <p>Copyright © 2023 Meow. All Rights Reserved.</p>
+    <div class="footer-inner">
+      <p>© 2024 CarLux. All Rights Reserved.</p>
+      <div class="footer-right">
+        <span>Privacy</span>
+        <span>Terms</span>
+        <span>Sitemap</span>
+      </div>
     </div>
   </footer>
 
-  
 </div>

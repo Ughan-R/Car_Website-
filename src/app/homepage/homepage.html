@@ -1,129 +1,120 @@
-<!-- <div class="carwebsite-layout"> -->
 <div class="first-content">
+  <div class="hero-overlay"></div>
   <div class="info-content">
-    <div class="explore-info">
-      <p id="first">THE NEW X7</p>
-      <p>Luxury. Power. Presence.</p>
-    </div>
+    <p class="hero-eyebrow">INTRODUCING</p>
+    <h1 class="hero-title">The New X7</h1>
+    <p class="hero-sub">Luxury. Power. Presence.</p>
     <div class="explore-btn">
-      <button type="button">Explore</button>
+      <button type="button" (click)="gotopopular()">
+        Explore Models
+        <span class="btn-arrow">→</span>
+      </button>
     </div>
   </div>
+  <div class="hero-scroll-hint">
+    <span></span>
+    <p>Scroll</p>
+  </div>
 </div>
+
+<!-- Features section -->
 <div class="firstsecond-content">
   <div class="fs-topheader">
-    <div class="fs-text">
-      <p>We Have Best Features</p>
-    </div>
-    <div class="fs-textp">
-      <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit aijs dwdas isajdw</p>
-      <p id="fs-textp-second">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-    </div>
+    <p class="section-eyebrow">Why Choose Us</p>
+    <h2 class="fs-title">We Have the Best Features</h2>
+    <p class="fs-subtitle">Experience excellence at every turn — from our premium fleet to our concierge-level service.</p>
   </div>
   <div class="fs-features">
     <div class="features-card">
       <div class="fs-cards">
-        <div class="fs-number">
-          <h1>01</h1>
-        </div>
-        <div class="card-header">
-          <h2>Premium Selection</h2>
-        </div>
-        <div class="card-text">
-          <p>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint ipsam voluptate ex
-            mollitia nam nemo aut.
-          </p>
-        </div>
+        <div class="fs-number">01</div>
+        <h3 class="card-header">Premium Selection</h3>
+        <p class="card-text">
+          A curated fleet of the world's finest vehicles, each selected for performance, beauty, and exclusivity.
+        </p>
+      </div>
+    </div>
+    <div class="features-card featured">
+      <div class="fs-cards">
+        <div class="fs-number">02</div>
+        <h3 class="card-header">Exclusive Service</h3>
+        <p class="card-text">
+          Concierge-level support from our expert team, available around the clock for your peace of mind.
+        </p>
       </div>
     </div>
     <div class="features-card">
       <div class="fs-cards">
-        <div class="fs-number">
-          <h1>02</h1>
-        </div>
-        <div class="card-header">
-          <h2>Exclusive Service</h2>
-        </div>
-        <div class="card-text">
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam ipsa quasi obcaecati
-            ipsam laboriosam eaque tempore.
-          </p>
-        </div>
-      </div>
-    </div>
-    <div class="features-card">
-      <div class="fs-cards">
-        <div class="fs-number">
-          <h1>03</h1>
-        </div>
-        <div class="card-header">
-          <h2>Swift & Secure</h2>
-        </div>
-        <div class="card-text">
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum repellendus voluptas
-            sequi, exercitationem id ipsum quos .
-          </p>
-        </div>
+        <div class="fs-number">03</div>
+        <h3 class="card-header">Swift & Secure</h3>
+        <p class="card-text">
+          Streamlined booking with industry-leading security so you can focus on the drive ahead.
+        </p>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Car showcase section -->
 <div class="second-content">
   <div class="sc-topheader">
-    <p>Find Your Exclusive Car</p>
-  </div>
-  <div class="car-image-name">
-    <h2>{{ carinfomation[carindex]?.name }}</h2>
-  </div>
-  <div class="car-image">
-    <div class="car-arrow">
-      <img src="/asset/imageholder/icons8-back-24.png" alt="arrow" (click)="prevcar()" />
-    </div>
-    <div class="car-collection">
-      <img [src]="carcollection[carindex].caritem" alt="ferrari" />
-    </div>
-    <div class="car-arrow">
-      <img src="/asset/imageholder/icons8-forward-24.png" alt="arrow" (click)="nextcar()" />
-    </div>
-  </div>
-  <div class="car-slide-count">
-    <span
-      *ngFor="let car of carcollection; let i = index"
-      class="dot"
-      [class.active]="i === carindex"
-      (click)="goToCar(i)"
-    ></span>
-  </div>
-  <div class="car-image-info">
-    <div class="car-image-cover">
-      <div class="car-info">
-        <p class="car-header">Top-Speed</p>
-        <p class="car-data">{{ carinfomation[carindex]?.performance }}</p>
-      </div>
-      <div class="car-info">
-        <p class="car-header">mileage</p>
-        <p class="car-data">{{ carinfomation[carindex]?.mileage }}</p>
-      </div>
-      <div class="car-info">
-        <p class="car-header">Engine type:</p>
-        <p class="car-data">{{ carinfomation[carindex]?.engine }}</p>
-      </div>
-      <div class="car-info">
-        <p class="car-header">Price:</p>
-        <p class="car-data">{{ carinfomation[carindex]?.price }}</p>
-      </div>
-    </div>
-  </div>
-  <div class="car-detailsuse">
-    <span>{{ carinfomation[carindex]?.information }}</span>
+    <p class="section-eyebrow">Our Collection</p>
+    <h2 class="sc-title">Find Your Exclusive Car</h2>
   </div>
 
-  <div class="car-info-btn">
-    <div class="car-btn"><p>Explore More</p></div>
+  <div class="car-showcase">
+    <div class="car-name-display">
+      <h3>{{ carinfomation[carindex]?.name }}</h3>
+    </div>
+
+    <div class="car-image">
+      <button class="car-arrow" (click)="prevcar()" aria-label="Previous car">
+        <img src="/asset/imageholder/icons8-back-24.png" alt="Previous" />
+      </button>
+      <div class="car-collection">
+        <img [src]="carcollection[carindex].caritem" alt="{{ carinfomation[carindex]?.name }}" />
+      </div>
+      <button class="car-arrow" (click)="nextcar()" aria-label="Next car">
+        <img src="/asset/imageholder/icons8-forward-24.png" alt="Next" />
+      </button>
+    </div>
+
+    <div class="car-slide-count">
+      <span
+        *ngFor="let car of carcollection; let i = index"
+        class="dot"
+        [class.active]="i === carindex"
+        (click)="goToCar(i)"
+      ></span>
+    </div>
+
+    <div class="car-stats-row">
+      <div class="stat-item">
+        <p class="stat-label">Top Speed</p>
+        <p class="stat-value">{{ carinfomation[carindex]?.performance }}</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <p class="stat-label">Mileage</p>
+        <p class="stat-value">{{ carinfomation[carindex]?.mileage }}</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <p class="stat-label">Engine</p>
+        <p class="stat-value">{{ carinfomation[carindex]?.engine }}</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <p class="stat-label">Price</p>
+        <p class="stat-value highlight">{{ carinfomation[carindex]?.price }}</p>
+      </div>
+    </div>
+
+    <p class="car-description">{{ carinfomation[carindex]?.information }}</p>
+
+    <div class="car-actions">
+      <button class="btn-primary">View Details</button>
+      <button class="btn-ghost">Book a Test Drive</button>
+    </div>
   </div>
-  
 </div>
-

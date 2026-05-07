@@ -1,158 +1,347 @@
-.newcar-topcontent {
-  position: relative;
-  height: 554px;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap');
+
+.seperatecar-wrapper {
   width: 100%;
-  margin-top: 60px;
-  background-color: black;
-  // color: rgb(161, 21, 21);
-  // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-blackbackground.png);
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  // border: 1px solid red;
-  display: flex;
-  // align-items: center;
 }
 
-/* Add overlay for readability */
-.newcar-topcontent::before,
-.car-frontimage::before,
-.car-interior::before,
-.car-engine::before {
-  content: "";
+// ===================== HERO =====================
+.car-hero {
+  height: 100vh;
+  width: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 80px;
+}
+
+.hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85) 0%,
+    rgba(0,0,0,0.3) 50%,
+    rgba(0,0,0,0.1) 100%
+  );
 }
 
-.tc-headertext {
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 80px;
+  animation: heroFadeIn 1s 0.2s ease both;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.car-breadcrumb {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 12px;
+}
+
+.car-hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 8vw, 110px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.hero-scroll-indicator {
   position: absolute;
-  top: 90px;
-  left: 58px;
-  font-family: "trinos-fonts";
-  font-size: 32px;
-  height: 100px;
-  width: 800px;
+  bottom: 40px;
+  right: 60px;
   display: flex;
   align-items: center;
-  color: aliceblue;
-  z-index: 1; //
-  // border: 1px solid blue;
+  gap: 12px;
+  z-index: 1;
+
+  span {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
 }
 
-// .car-frontimage {
-//   position: relative;
-//   height: 580px;
-//   width: 100%;
-//   // border: 1px solid blue;
-//   background-color: black;
-//   // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-front.png);
-//   background-position: -100% center;
-//   background-repeat: no-repeat;
-//   background-size: contain;
-//   .car-details {
-//     position: absolute;
-//     height: 100px;
-//     width: 100px;
-//     border: 1px solid pink;
-//     right: 100px;
-//     top: 100px;
-//   }
-// }
+@keyframes scrollPulse {
+  0%, 100% { width: 40px; opacity: 0.4; }
+  50%       { width: 60px; opacity: 0.8; }
+}
 
-// .car-interior {
-//   position: relative;
-//   height: 580px;
-//   width: 100%;
-//   // top: 50px;
-//   background-color: black;
-//   // display: flex;
-//   // justify-content: center;
-//   // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-interior.png);
-//   background-position: center;
-//   background-repeat: no-repeat;
-//   background-size: cover;
-//   .interior-details {
-//     position: absolute;
-//     height: 100px;
-//     width: 150px;
-//     top: 100px;
-//     left: 50px;
-//     border: 1px solid blue;
-//   }
-// }
+// ===================== SECTIONS =====================
+.car-section {
+  display: flex;
+  min-height: 80vh;
+}
 
-// .car-engine {
-//   position: relative;
-//   height: 580px;
-//   width: 100%;
-//   // top: 50px;
-//   background-color: black;
-//   // display: flex;
-//   // justify-content: center;
-//   // background-image: url(/asset/seperatecar/ferrariroma/ferrari-roma-engine.png);
-//   background-position: center;
-//   background-repeat: no-repeat;
-//   background-size: cover;
-//   .engine-details{
-//     position: absolute;
-//     top: 100px;
-//     left: 50px;
-//     height: 100px;
-//     width: 150px;
-//     border: 1px solid pink;
-//   }
-// }
-
-
-.car-frontimage,
-.car-interior,
-.car-engine {
-  position: relative;
-  height: 580px;
-  width: 100%;
-  background-color: black;
+.section-image {
+  flex: 1;
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: center;
-}
+  position: relative;
+  min-height: 60vh;
 
-/* FIX: remove weird -100% positioning */
-.car-frontimage {
-  background-position: center;
-}
-
-.car-details,
-.interior-details,
-.engine-details {
-  position: absolute;
-  top: 100px;
-  left: 50px;
-  max-width: 300px;
-  color: white;
-  z-index: 1;
-  line-height: 1.5;
-}
-
-/* Align front section text to right */
-.car-frontimage .car-details {
-  right: 100px;
-  left: auto;
-}
-
-
-.car-details,
-.interior-details,
-.engine-details,
-.tc-headertext {
-  opacity: 0;
-  transform: translateY(30px);
-  animation: fadeUp 0.8s ease forwards;
-}
-
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .image-tint {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
   }
+}
+
+.section-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 70px;
+  background: #090909;
+}
+
+.reverse {
+  flex-direction: row-reverse;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #cc0000;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.section-text {
+  font-size: 15px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 440px;
+}
+
+.section-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+// Interior highlights
+.interior-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+
+  .highlight-icon {
+    color: #cc0000;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+}
+
+// ===================== ENGINE SECTION =====================
+.engine-section {
+  min-height: 100vh;
+}
+
+.engine-bg {
+  width: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 100vh;
+}
+
+.engine-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.1) 0%,
+    rgba(0,0,0,0.7) 60%,
+    rgba(0,0,0,0.9) 100%
+  );
+}
+
+.engine-content {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  padding: 80px;
+  text-align: right;
+}
+
+.engine-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  letter-spacing: 2px;
+  color: white;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+
+.engine-text {
+  font-size: 15px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.engine-cta {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// ===================== BUTTONS =====================
+.btn-primary {
+  padding: 12px 32px;
+  background: #cc0000;
+  color: white;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+
+  &:hover { background: #e60000; transform: translateY(-2px); }
+}
+
+.btn-ghost {
+  padding: 12px 32px;
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+
+  &:hover { border-color: white; background: rgba(255,255,255,0.06); }
+}
+
+.btn-primary-light {
+  padding: 12px 32px;
+  background: white;
+  color: black;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+
+  &:hover { background: #cc0000; color: white; transform: translateY(-2px); }
+}
+
+// ===================== LOADING =====================
+.loading-state {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #080808;
+
+  p { font-size: 14px; color: rgba(255,255,255,0.3); letter-spacing: 2px; }
+}
+
+.loader {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-top-color: #cc0000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ===================== ANIMATIONS =====================
+.slide-in-right {
+  animation: slideRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.slide-in-left {
+  animation: slideLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+// ===================== RESPONSIVE =====================
+@media (max-width: 1024px) {
+  .car-section { flex-direction: column; }
+  .reverse { flex-direction: column; }
+  .section-image { min-height: 50vh; }
+  .section-content { padding: 60px 40px; }
+  .engine-content { padding: 60px 40px; text-align: left; }
+  .engine-cta { justify-content: flex-start; }
+}
+
+@media (max-width: 768px) {
+  .hero-content { padding: 0 24px; }
+  .hero-scroll-indicator { display: none; }
+  .section-content { padding: 48px 24px; }
+  .section-cta { flex-direction: column; }
+  .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+  .engine-content { padding: 48px 24px; max-width: 100%; }
 }

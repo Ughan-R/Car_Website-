@@ -1,38 +1,81 @@
 <div class="popularcar-layout">
-    <div class="card-filter">
-        <p>filter layout</p>
+
+  <div class="page-header">
+    <p class="section-eyebrow">Our Fleet</p>
+    <h1 class="page-title">Popular Cars</h1>
+    <p class="page-subtitle">Handpicked for performance, prestige, and pure driving pleasure.</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-search">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        placeholder="Search cars..."
+        [(ngModel)]="searchQuery"
+        (input)="filterCars()"
+      />
     </div>
-    <div class="car-card-layout">
-        <div class="car-cards" *ngFor="let cardetail of cardetailsinfo">
-            <div class="car-image">
-                <img [src]="cardetail.cardetails.image" alt="car-image">
-            </div>
-            <div class="car-details">
-                <div class="car-title">
-                    <div class="car-name">
-                        <p class="sizesm">Ferrari</p>
-                        <p class="sizebg">{{cardetail?.cardetails.name}}</p>
-                    </div>
-                    <div class="car-price">
-                        <p class="sizesm">Price</p>
-                        <p class="sizebg">${{cardetail?.cardetails.price}}</p>
-                    </div>
-                </div>
-                <div class="car-power">
-                    <div class="power">
-                         <p class="sizesm">power</p>
-                         <p class="sizebg">{{cardetail?.cardetails.power}}</p>
-                    </div>
-                    <div class="milage">
-                        <p class="sizesm">milage</p>
-                        <p class="sizebg">{{cardetail?.cardetails.milage}}</p>
-                    </div>
-                    <div class="top-speed">
-                        <p class="sizesm">top speed</p>
-                        <p class="sizebg">{{cardetail?.cardetails.topspeed}}</p>
-                    </div>
-                </div>
-            </div>
+    <div class="filter-sort">
+      <select [(ngModel)]="sortBy" (change)="filterCars()">
+        <option value="">Sort By</option>
+        <option value="name">Name</option>
+        <option value="price">Price</option>
+        <option value="power">Power</option>
+      </select>
+    </div>
+    <p class="filter-count">{{ filteredCars.length }} cars found</p>
+  </div>
+
+  <div class="car-card-layout">
+    <div
+      class="car-cards"
+      *ngFor="let cardetail of filteredCars; let i = index"
+      [style.animation-delay]="i * 80 + 'ms'"
+    >
+      <div class="car-image">
+        <img [src]="cardetail.cardetails.image" [alt]="cardetail.cardetails.name" />
+        <div class="card-brand-badge">Ferrari</div>
+      </div>
+
+      <div class="car-details">
+        <div class="car-title">
+          <div class="car-name">
+            <p class="car-name-main">{{ cardetail?.cardetails.name }}</p>
+          </div>
+          <div class="car-price-tag">
+            <p class="price-label">from</p>
+            <p class="price-value">{{ cardetail?.cardetails.price }}</p>
+          </div>
         </div>
+
+        <div class="car-power">
+          <div class="power-stat">
+            <p class="stat-label">Power</p>
+            <p class="stat-val">{{ cardetail?.cardetails.power }}</p>
+          </div>
+          <div class="power-stat">
+            <p class="stat-label">Mileage</p>
+            <p class="stat-val">{{ cardetail?.cardetails.milage }}</p>
+          </div>
+          <div class="power-stat">
+            <p class="stat-label">Top Speed</p>
+            <p class="stat-val">{{ cardetail?.cardetails.topspeed }}</p>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-view">View Details</button>
+          <button class="btn-wishlist" title="Save">♡</button>
+        </div>
+      </div>
     </div>
+
+    <div class="empty-state" *ngIf="filteredCars.length === 0">
+      <p class="empty-icon">🔍</p>
+      <p class="empty-title">No cars found</p>
+      <p class="empty-sub">Try adjusting your search or filters.</p>
+    </div>
+  </div>
+
 </div>

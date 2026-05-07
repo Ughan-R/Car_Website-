@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, HostListener } from '@angular/core';
-import { Route, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, HostListener } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
+
 @Component({
   selector: 'app-maincontent',
   imports: [RouterLink, RouterLinkActive, CommonModule, MatButtonModule, MatInputModule, RouterOutlet],
@@ -10,45 +11,50 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './maincontent.scss',
 })
 export class Maincontent {
- 
-  constructor(private routes:Router){}
-  // dropdown for navbarr
+
+  constructor(private routes: Router) {}
 
   activemenu: string | null = null;
+  isScrolled = false;
+  mobileMenuOpen = false;
 
   togglemenu(menu: string) {
-    if (this.activemenu === menu) {
-      this.activemenu = null; // it will close the drop down
-    } else {
-      this.activemenu = menu;
-    }
+    this.activemenu = this.activemenu === menu ? null : menu;
   }
 
-  carswitch(id:string){
-    this.routes.navigate(['/maincontent/car',id]);
+  toggleMobileMenu() {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
   }
 
-  videos(){
-   window.open('https://www.youtube.com/watch?v=c_67jy3OqqQ');
+  carswitch(id: string) {
+    this.routes.navigate(['/maincontent/car', id]);
   }
 
-  @HostListener('document:click', ['$event']) // tothe make the targeted container to be user clicked so when user click other container it will close automatically
-  handleClickOutside(event: Event) {
-    const target = event.target as HTMLElement;
+  videos() {
+    window.open('https://www.youtube.com/watch?v=c_67jy3OqqQ');
+  }
 
-    if (!target.closest('.navbar-content')) {
-      this.activemenu = null;
-    }
+  gotopopularcar() {
+    this.routes.navigate(['/maincontent/popularcar']);
   }
 
   scrollToTop() {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth' // optional animation
-  });
-}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-gotopopularcar(){
-  this.routes.navigate(['/maincontent/popularcar']);
-}
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.scrollY > 20;
+  }
+
+  @HostListener('document:click', ['$event'])
+  handleClickOutside(event: Event) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.navbar-content')) {
+      this.activemenu = null;
+    }
+    if (!target.closest('.hamburger') && !target.closest('.mobile-menu')) {
+      this.mobileMenuOpen = false;
+    }
+  }
 }

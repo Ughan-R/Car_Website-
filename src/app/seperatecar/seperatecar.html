@@ -1,23 +1,89 @@
-<div class="newcar-topcontent"  [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carimagetop +')' : 'none'}">
-    <div class="tc-headertext">
-        <p>{{cardetails.carname}}</p>
+<div class="seperatecar-wrapper" *ngIf="cardetails">
+
+  <!-- Hero Banner -->
+  <div class="car-hero" [ngStyle]="{'background-image': 'url(' + cardetails.carimagetop + ')'}">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="car-breadcrumb">Ferrari / Models</p>
+      <h1 class="car-hero-title">{{ cardetails.carname }}</h1>
     </div>
+    <div class="hero-scroll-indicator">
+      <span></span>
+      <p>Scroll to Explore</p>
+    </div>
+  </div>
+
+  <!-- Overview Section -->
+  <div class="car-section overview-section">
+    <div class="section-image" [ngStyle]="{'background-image': 'url(' + cardetails.carfrontimage + ')'}">
+      <div class="image-tint"></div>
+    </div>
+    <div class="section-content slide-in-right">
+      <p class="section-eyebrow">Overview</p>
+      <h2 class="section-title">A Machine Born From Excellence</h2>
+      <p class="section-text">{{ cardetails.cardescription }}</p>
+      <div class="section-cta">
+        <button class="btn-primary">Configure Yours</button>
+        <button class="btn-ghost">Book a Test Drive</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interior Section -->
+  <div class="car-section interior-section reverse">
+    <div class="section-content slide-in-left">
+      <p class="section-eyebrow">Interior</p>
+      <h2 class="section-title">Eyes on the Road. Hands on the Wheel.</h2>
+      <p class="section-text">
+        Every surface crafted for the driver. Premium leather, carbon fibre accents,
+        and an intuitive cockpit that puts control exactly where you need it.
+      </p>
+      <div class="interior-highlights">
+        <div class="highlight-item">
+          <span class="highlight-icon">◈</span>
+          <span>Racing-inspired cockpit</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">◈</span>
+          <span>Premium leather trim</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">◈</span>
+          <span>Carbon fibre accents</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">◈</span>
+          <span>Advanced infotainment</span>
+        </div>
+      </div>
+    </div>
+    <div class="section-image" [ngStyle]="{'background-image': 'url(' + cardetails.carinterior + ')'}">
+      <div class="image-tint"></div>
+    </div>
+  </div>
+
+  <!-- Engine Section -->
+  <div class="car-section engine-section">
+    <div class="engine-bg" [ngStyle]="{'background-image': 'url(' + cardetails.carengin + ')'}">
+      <div class="engine-overlay"></div>
+      <div class="engine-content">
+        <p class="section-eyebrow">Performance</p>
+        <h2 class="engine-title">Heart of a Champion</h2>
+        <p class="engine-text">
+          Raw power meets precision engineering. The engine behind {{ cardetails.carname }}
+          delivers an experience unlike anything else on the road.
+        </p>
+        <div class="engine-cta">
+          <button class="btn-primary-light">Explore Performance</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
-<div class="car-frontimage" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carfrontimage +')' : 'none'}">
-    <div class="car-details">
-        <h2>Overview</h2>
-        <p>car description</p>
-    </div>
-</div>
-<div class="car-interior" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carinterior +')' : 'none'}">
-    <div class="interior-details">
-        <h2>interior</h2>
-        <p>Eyes on the road ,Hands on the wheel</p>
-    </div>
-</div>
-<div class="car-engine" [ngStyle]="{'background-image':cardetails ? 'url('+ cardetails.carengin +')' : 'none'}">
-    <div class="engine-details">
-        <h2>Engine</h2>
-        <p>Engine</p>
-    </div>
+
+<!-- Loading state -->
+<div class="loading-state" *ngIf="!cardetails">
+  <div class="loader"></div>
+  <p>Loading...</p>
 </div>
